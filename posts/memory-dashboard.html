@@ -58,6 +58,9 @@ article p{margin:10px 0}
 .cta{margin-top:34px;padding:20px;border-radius:14px;background:var(--surface);border:1px solid var(--border);text-align:center}
 .cta a{display:inline-block;margin-top:10px;padding:9px 22px;border-radius:999px;background:var(--accent-bg);color:var(--on-accent);font-weight:700}
 img{max-width:100%;height:auto}
+figure{margin:16px 0}
+figure img{display:block;width:100%;border-radius:14px;border:1px solid var(--border)}
+figcaption{margin-top:8px;font-size:14px;color:var(--muted);text-align:center}
 .lead{margin-top:12px;font-size:18px;color:var(--muted)}
 .related{margin-top:34px;padding-top:16px;border-top:1px solid var(--border)}
 .related h2{font-size:17px;margin:0 0 6px}
@@ -80,6 +83,7 @@ img{max-width:100%;height:auto}
 <p>文件越涨，AI 越容易被过期信息带偏，还白白消耗额度。更气人的是：计划明明定好了，它就是没执行，还得我点破——「你觉得备忘录没用么，这就是为什么记忆又涨了的原因」。</p>
 <h2>怎么解决的</h2>
 <p>给三个根本文件做了一个汽车仪表盘：记忆居中大表（上限 25KB），人设和规矩两侧小表，真实比例指针，最后 20% 是红区，开机有扫表动画。下面一排故障灯：备忘录过期亮红灯闪烁，冲突和瘦身保养亮黄灯，备份正常亮绿灯。点灯跳详情，能看到涨幅曲线、待下沉清单和备忘录全文。</p>
+<figure><img src="../assets/memory-dashboard.gif" alt="灵魂文件仪表盘瘦身前后：指针 79% 扫到 30%，备忘录红灯转绿，健康分 72 → 96" loading="lazy"><figcaption>灵魂文件仪表盘瘦身前后：指针 79% 扫到 30%，备忘录红灯转绿，健康分 72 → 96</figcaption></figure>
 <p>当晚执行瘦身：细节下沉到主题文件，当天状态进备忘录，长期记忆只留一句话结论加指针。19.8KB 压到 7.5KB，指针从 79% 降到 30%，顺手纠错三处过期记录。</p>
 <h2>直接复制给你的 AI</h2>
 <div class="codebox"><div class="codebar"><span>指令 · 记忆管理规矩</span><button class="copy" type="button">复制</button></div><pre>根本文件写入前先贴原文给我判断；
