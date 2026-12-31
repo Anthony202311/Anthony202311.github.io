@@ -58,11 +58,27 @@ article p{margin:10px 0}
 .cta{margin-top:34px;padding:20px;border-radius:14px;background:var(--surface);border:1px solid var(--border);text-align:center}
 .cta a{display:inline-block;margin-top:10px;padding:9px 22px;border-radius:999px;background:var(--accent-bg);color:var(--on-accent);font-weight:700}
 img{max-width:100%;height:auto}
+figure{margin:16px 0}
+figure img{display:block;width:100%;border-radius:14px;border:1px solid var(--border)}
+figcaption{margin-top:8px;font-size:14px;color:var(--muted);text-align:center}
 .lead{margin-top:12px;font-size:18px;color:var(--muted)}
 .related{margin-top:34px;padding-top:16px;border-top:1px solid var(--border)}
 .related h2{font-size:17px;margin:0 0 6px}
 .related a{display:block;padding:7px 0;font-size:16px}
 .related a:hover{color:var(--accent)}
+@media(min-width:900px){
+.wrap{max-width:980px;padding:44px 32px 64px}
+h1.site{font-size:30px}.sub{font-size:16px}
+.posts{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.post{border:1px solid var(--border);border-radius:16px;background:var(--surface);padding:20px}
+.post:hover{border-color:var(--accent)}
+.back,.lead,h1.title,.metrics,article,.cta,.related{max-width:780px;margin-left:auto;margin-right:auto}
+.back{display:block}
+h1.title{font-size:36px}
+.metric .v{font-size:26px}
+article{font-size:19px}
+figure{margin:22px -60px}
+}
 </style></head>
 <body><div class="wrap">
 <a class="back" href="../index.html">← 全部文章</a>
@@ -78,6 +94,7 @@ img{max-width:100%;height:auto}
 <article><h2>踩了什么坑</h2>
 <p>我用一个监控面板看三台服务器状态，图方便。审计时发现：面板带网页 SSH 功能没关，探针以最高权限运行，面板还是明文传输。也就是说，谁拿到面板，谁就能一键控制三台机器。方便和裸奔只差一个密码。</p>
 <h2>怎么解决的</h2>
+<figure><img src="../assets/server-panel.png" alt="监控面板差点一锅端：网页 SSH 没关、明文传输、可控 3 台；审计修复后关网页 SSH、套 HTTPS、端口收口，可控 0 台，只看不控" loading="lazy"><figcaption>监控面板差点一锅端：网页 SSH 没关、明文传输、可控 3 台；审计修复后关网页 SSH、套 HTTPS、端口收口，可控 0 台，只看不控</figcaption></figure>
 <p>三步修复：关掉所有探针的网页 SSH，面板只能看不能下命令；面板套 HTTPS 反向代理，不再明文；面板端口收口，只允许自家机器上报，外网直连挡住。修复全程不动 SSH 登录和现有服务，每步验完再下一步，绝不能把自己锁在外面。</p>
 <h2>直接复制给你的 AI</h2>
 <div class="codebox"><div class="codebar"><span>指令 · 服务器安全审计清单</span><button class="copy" type="button">复制</button></div><pre>帮我审计服务器，只查不改，逐项报证据：

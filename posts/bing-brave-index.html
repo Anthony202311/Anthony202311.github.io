@@ -58,11 +58,27 @@ article p{margin:10px 0}
 .cta{margin-top:34px;padding:20px;border-radius:14px;background:var(--surface);border:1px solid var(--border);text-align:center}
 .cta a{display:inline-block;margin-top:10px;padding:9px 22px;border-radius:999px;background:var(--accent-bg);color:var(--on-accent);font-weight:700}
 img{max-width:100%;height:auto}
+figure{margin:16px 0}
+figure img{display:block;width:100%;border-radius:14px;border:1px solid var(--border)}
+figcaption{margin-top:8px;font-size:14px;color:var(--muted);text-align:center}
 .lead{margin-top:12px;font-size:18px;color:var(--muted)}
 .related{margin-top:34px;padding-top:16px;border-top:1px solid var(--border)}
 .related h2{font-size:17px;margin:0 0 6px}
 .related a{display:block;padding:7px 0;font-size:16px}
 .related a:hover{color:var(--accent)}
+@media(min-width:900px){
+.wrap{max-width:980px;padding:44px 32px 64px}
+h1.site{font-size:30px}.sub{font-size:16px}
+.posts{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.post{border:1px solid var(--border);border-radius:16px;background:var(--surface);padding:20px}
+.post:hover{border-color:var(--accent)}
+.back,.lead,h1.title,.metrics,article,.cta,.related{max-width:780px;margin-left:auto;margin-right:auto}
+.back{display:block}
+h1.title{font-size:36px}
+.metric .v{font-size:26px}
+article{font-size:19px}
+figure{margin:22px -60px}
+}
 </style></head>
 <body><div class="wrap">
 <a class="back" href="../index.html">← 全部文章</a>
@@ -79,6 +95,7 @@ img{max-width:100%;height:auto}
 <p>独立站上线后一直盯着 Google，收录慢、排名靠后，差点以为站做废了。后来想通：搜索引擎不止一家，Bing 和 Brave 的收录通道完全独立，先把能收的收了，流量入口多一个是一个。</p>
 <p>还踩过一个更隐蔽的坑：给站加了「悬停预取」想提速，结果反而把全站拖慢，真实点击计时才发现。提速改动不实测，就是自欺欺人。</p>
 <h2>怎么解决的</h2>
+<figure><img src="../assets/bing-brave.png" alt="1700 多个页面别只等 Google 点头：Bing 和 Brave 都能免费主动提交，IndexNow 一次推 1716 个网址" loading="lazy"><figcaption>1700 多个页面别只等 Google 点头：Bing 和 Brave 都能免费主动提交，IndexNow 一次推 1716 个网址</figcaption></figure>
 <p>三件事一起做：每产品独立关键词库（型号、品类同义词、用途，只进标题描述和结构化数据，页面不堆词）；Bing Webmaster 验证站点并提交 sitemap；用 IndexNow 协议把 1700 多个 URL 一次性推送给支持的搜索引擎，Brave 首页也单独提交。</p>
 <p>效果是收录通道从一条变三条，不再把鸡蛋放 Google 一个篮子。</p>
 <h2>直接复制给你的 AI</h2>
