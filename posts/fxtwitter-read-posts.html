@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>不用打开 X 网页，AI 也能读帖 · Anthony 的 AI 工作台</title>
+<meta name="description" content="把 x.com 换成 api.fxtwitter.com，帖子全文直接拿。">
+<meta name="author" content="Anthony">
+<meta property="og:title" content="不用打开 X 网页，AI 也能读帖 · Anthony 的 AI 工作台">
+<meta property="og:description" content="把 x.com 换成 api.fxtwitter.com，帖子全文直接拿。">
+<meta property="og:type" content="article"><meta property="og:url" content="https://threebod.is-a.dev/posts/fxtwitter-read-posts.html">
+<meta property="og:site_name" content="Anthony 的 AI 工作台"><meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://threebod.is-a.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="不用打开 X 网页，AI 也能读帖 · Anthony 的 AI 工作台">
+<meta name="twitter:description" content="把 x.com 换成 api.fxtwitter.com，帖子全文直接拿。">
+<meta name="twitter:image" content="https://threebod.is-a.dev/og.png">
+<meta property="article:published_time" content="2026-12-29">
+<link rel="canonical" href="https://threebod.is-a.dev/posts/fxtwitter-read-posts.html">
+<link rel="alternate" type="application/rss+xml" title="Anthony 的 AI 工作台" href="https://threebod.is-a.dev/feed.xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐣</text></svg>">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "不用打开 X 网页，AI 也能读帖", "description": "把 x.com 换成 api.fxtwitter.com，帖子全文直接拿。", "url": "https://threebod.is-a.dev/posts/fxtwitter-read-posts.html", "mainEntityOfPage": "https://threebod.is-a.dev/posts/fxtwitter-read-posts.html", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "Anthony", "url": "https://threebod.is-a.dev/", "description": "让 AI 干活的外贸人｜只分享真用上的，不收藏吃灰", "sameAs": ["https://x.com/Threebod_Y"]}, "publisher": {"@type": "Person", "name": "Anthony", "url": "https://threebod.is-a.dev/", "description": "让 AI 干活的外贸人｜只分享真用上的，不收藏吃灰", "sameAs": ["https://x.com/Threebod_Y"]}, "keywords": "工具实操", "image": "https://threebod.is-a.dev/og.png", "isPartOf": {"@type": "Blog", "name": "Anthony 的 AI 工作台", "url": "https://threebod.is-a.dev/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Anthony 的 AI 工作台", "item": "https://threebod.is-a.dev/"}, {"@type": "ListItem", "position": 2, "name": "不用打开 X 网页，AI 也能读帖", "item": "https://threebod.is-a.dev/posts/fxtwitter-read-posts.html"}]}]}</script>
+<style>
+:root{--bg:#fbfbfa;--surface:#fff;--muted-bg:#f2f2f0;--text:#1a1a18;--muted:#6b6b66;--border:#e3e3de;--accent:#b7791f;--accent-bg:#b7791f;--on-accent:#fff;--red:#c93a3a;--green:#27864f}
+@media(prefers-color-scheme:dark){:root{--bg:#161614;--surface:#1f1f1d;--muted-bg:#262624;--text:#ececea;--muted:#a3a39c;--border:#33332f;--accent:#e0a83e;--accent-bg:#e0a83e;--on-accent:#1a1a18;--red:#e06565;--green:#4cc07c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:18px;line-height:1.7}
+.wrap{max-width:680px;margin:0 auto;padding:28px 20px 48px}
+a{color:inherit;text-decoration:none}
+.head{display:flex;align-items:center;gap:14px}
+.chick{width:56px;height:56px;border-radius:50%;background:#ffd94d;display:flex;align-items:center;justify-content:center;font-size:30px;cursor:pointer;transition:transform .25s;flex:none;border:none}
+.chick.hop{transform:translateY(-10px) rotate(-8deg)}
+h1.site{font-size:24px;margin:0;line-height:1.25}
+.sub{color:var(--muted);font-size:15px;margin-top:2px}
+.now{margin-top:20px;padding:14px 16px;border:1px solid var(--border);border-radius:14px;background:var(--surface);font-size:16px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.tag{padding:5px 14px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--text);font-size:15px;cursor:pointer}
+.tag.on{background:var(--accent-bg);color:var(--on-accent);border-color:var(--accent-bg);font-weight:700}
+.post{display:block;padding:18px 2px;border-bottom:1px solid var(--border)}
+.post .meta{font-size:14px;color:var(--muted)}
+.post .meta b{color:var(--accent)}
+.post h2{font-size:21px;line-height:1.4;margin:5px 0}
+.post p{margin:0;color:var(--muted);font-size:16px}
+.foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15px}
+.foot .x{font-weight:700;color:var(--accent)}
+.back{font-size:15px;color:var(--muted)}
+h1.title{font-size:29px;line-height:1.35;margin:12px 0 0}
+.metrics{display:flex;gap:10px;margin-top:18px;align-items:stretch}
+.metric{flex:1;padding:14px 8px;border-radius:14px;background:var(--surface);border:1px solid var(--border);text-align:center;min-width:0}
+.metric .v{font-size:21px;font-weight:800;white-space:nowrap}
+.metric .l{font-size:13px;color:var(--muted);margin-top:2px}
+.metric.before .v{color:var(--red)}.metric.after .v{color:var(--green)}
+.arrow{align-self:center;color:var(--muted);font-size:20px}
+article h2{font-size:20px;margin:28px 0 8px}
+article p{margin:10px 0}
+.codebox{margin:14px 0;border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.codebar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 14px;background:var(--muted-bg);font-size:14px}
+.copy{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:8px;padding:5px 14px;font-size:14px;cursor:pointer;flex:none}
+.copy.ok{color:var(--green);border-color:var(--green);font-weight:700}
+.codebox pre{margin:0;padding:16px;font-size:15px;line-height:1.65;white-space:pre-wrap;word-break:break-word;background:var(--surface);font-family:ui-monospace,Menlo,Consolas,monospace}
+.cta{margin-top:34px;padding:20px;border-radius:14px;background:var(--surface);border:1px solid var(--border);text-align:center}
+.cta a{display:inline-block;margin-top:10px;padding:9px 22px;border-radius:999px;background:var(--accent-bg);color:var(--on-accent);font-weight:700}
+img{max-width:100%;height:auto}
+.lead{margin-top:12px;font-size:18px;color:var(--muted)}
+.related{margin-top:34px;padding-top:16px;border-top:1px solid var(--border)}
+.related h2{font-size:17px;margin:0 0 6px}
+.related a{display:block;padding:7px 0;font-size:16px}
+.related a:hover{color:var(--accent)}
+</style></head>
+<body><div class="wrap">
+<a class="back" href="../index.html">← 全部文章</a>
+<div class="back" style="margin-top:6px">工具实操 · <time datetime="2026-12-29">2026-12-29</time> · Anthony</div>
+<h1 class="title">不用打开 X 网页，AI 也能读帖</h1>
+<p class="lead">把 x.com 换成 api.fxtwitter.com，帖子全文直接拿。</p>
+<div class="metrics">
+<div class="metric before"><div class="v">手动复制</div><div class="l">以前读帖方式</div></div>
+<div class="arrow">→</div>
+<div class="metric after"><div class="v">1 行命令</div><div class="l">现在读帖方式</div></div>
+<div class="metric"><div class="v">0</div><div class="l">需要登录的账号</div></div>
+</div>
+<article><h2>踩了什么坑</h2>
+<p>每天有人发 X 帖子让我判断价值。X 网页对自动化不友好，要登录、要过验证，AI 直接打开经常读不到全文，只能靠截图猜。</p>
+<h2>怎么解决的</h2>
+<p>用 FxTwitter 的公开接口：把帖子链接里的 x.com 换成 api.fxtwitter.com，返回的就是帖子全文、作者、互动数据，结构化 JSON，AI 直接读。不用登录，不用浏览器。</p>
+<h2>直接复制给你的 AI</h2>
+<div class="codebox"><div class="codebar"><span>指令 · 读 X 帖子</span><button class="copy" type="button">复制</button></div><pre>以后我发 X 链接，你把域名换成 api.fxtwitter.com 再读，
+拿到全文再判断价值，不要靠截图猜。
+判断标准：对我有没有用、能不能落地、风险是什么。</pre></div>
+<div class="codebox"><div class="codebar"><span>话术 · 链接格式示例</span><button class="copy" type="button">复制</button></div><pre>原链接：x.com/用户名/status/帖子ID
+读帖链接：api.fxtwitter.com/用户名/status/帖子ID</pre></div>
+<h2>注意事项</h2>
+<p>在 X 上发帖分享这个方法时有个坑：正文里写 api.fxtwitter.com/ 带斜杠，X 会把它当链接吞掉不显形。要么不带斜杠，要么拆开写。接口是第三方服务，哪天挂了就换回手动，不要把工作流全押在它身上。</p></article>
+<div class="related"><h2>相关实操</h2>
+<a href="memory-dashboard.html">AI 记忆涨到 19.8KB，我给它装了个汽车仪表盘</a>
+<a href="bing-brave-index.html">Google 不收录？Bing 和 Brave 先把我 1700 页收了</a>
+<a href="server-panel-security.html">监控面板差点把三台服务器一锅端</a></div>
+<div class="cta"><div>每天一条实操，X 上先发</div>
+<a href="https://x.com/Threebod_Y">关注 @Threebod_Y</a></div></div><script>
+document.querySelectorAll('.chick').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('hop')));
+document.querySelectorAll('.tag').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tag').forEach(x=>x.classList.remove('on'));t.classList.add('on');
+  const f=t.dataset.tag;
+  document.querySelectorAll('.post').forEach(p=>p.style.display=(f==='全部'||p.dataset.tag===f)?'':'none');
+}));
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
+  const pre=b.closest('.codebox').querySelector('pre');
+  try{await navigator.clipboard.writeText(pre.innerText);b.textContent='已复制 ✓';b.classList.add('ok');}
+  catch(e){const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='已选中，长按复制';}
+  setTimeout(()=>{b.textContent='复制';b.classList.remove('ok');},1800);
+}));
+</script></body></html>

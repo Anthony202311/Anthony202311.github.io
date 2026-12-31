@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>监控面板差点把三台服务器一锅端 · Anthony 的 AI 工作台</title>
+<meta name="description" content="网页 SSH 没关、明文传输。审计+修复全过程，关掉后只看不控。">
+<meta name="author" content="Anthony">
+<meta property="og:title" content="监控面板差点把三台服务器一锅端 · Anthony 的 AI 工作台">
+<meta property="og:description" content="网页 SSH 没关、明文传输。审计+修复全过程，关掉后只看不控。">
+<meta property="og:type" content="article"><meta property="og:url" content="https://threebod.is-a.dev/posts/server-panel-security.html">
+<meta property="og:site_name" content="Anthony 的 AI 工作台"><meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://threebod.is-a.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="监控面板差点把三台服务器一锅端 · Anthony 的 AI 工作台">
+<meta name="twitter:description" content="网页 SSH 没关、明文传输。审计+修复全过程，关掉后只看不控。">
+<meta name="twitter:image" content="https://threebod.is-a.dev/og.png">
+<meta property="article:published_time" content="2026-12-28">
+<link rel="canonical" href="https://threebod.is-a.dev/posts/server-panel-security.html">
+<link rel="alternate" type="application/rss+xml" title="Anthony 的 AI 工作台" href="https://threebod.is-a.dev/feed.xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐣</text></svg>">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "监控面板差点把三台服务器一锅端", "description": "网页 SSH 没关、明文传输。审计+修复全过程，关掉后只看不控。", "url": "https://threebod.is-a.dev/posts/server-panel-security.html", "mainEntityOfPage": "https://threebod.is-a.dev/posts/server-panel-security.html", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "Anthony", "url": "https://threebod.is-a.dev/", "description": "让 AI 干活的外贸人｜只分享真用上的，不收藏吃灰", "sameAs": ["https://x.com/Threebod_Y"]}, "publisher": {"@type": "Person", "name": "Anthony", "url": "https://threebod.is-a.dev/", "description": "让 AI 干活的外贸人｜只分享真用上的，不收藏吃灰", "sameAs": ["https://x.com/Threebod_Y"]}, "keywords": "服务器节点", "image": "https://threebod.is-a.dev/og.png", "isPartOf": {"@type": "Blog", "name": "Anthony 的 AI 工作台", "url": "https://threebod.is-a.dev/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Anthony 的 AI 工作台", "item": "https://threebod.is-a.dev/"}, {"@type": "ListItem", "position": 2, "name": "监控面板差点把三台服务器一锅端", "item": "https://threebod.is-a.dev/posts/server-panel-security.html"}]}]}</script>
+<style>
+:root{--bg:#fbfbfa;--surface:#fff;--muted-bg:#f2f2f0;--text:#1a1a18;--muted:#6b6b66;--border:#e3e3de;--accent:#b7791f;--accent-bg:#b7791f;--on-accent:#fff;--red:#c93a3a;--green:#27864f}
+@media(prefers-color-scheme:dark){:root{--bg:#161614;--surface:#1f1f1d;--muted-bg:#262624;--text:#ececea;--muted:#a3a39c;--border:#33332f;--accent:#e0a83e;--accent-bg:#e0a83e;--on-accent:#1a1a18;--red:#e06565;--green:#4cc07c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:18px;line-height:1.7}
+.wrap{max-width:680px;margin:0 auto;padding:28px 20px 48px}
+a{color:inherit;text-decoration:none}
+.head{display:flex;align-items:center;gap:14px}
+.chick{width:56px;height:56px;border-radius:50%;background:#ffd94d;display:flex;align-items:center;justify-content:center;font-size:30px;cursor:pointer;transition:transform .25s;flex:none;border:none}
+.chick.hop{transform:translateY(-10px) rotate(-8deg)}
+h1.site{font-size:24px;margin:0;line-height:1.25}
+.sub{color:var(--muted);font-size:15px;margin-top:2px}
+.now{margin-top:20px;padding:14px 16px;border:1px solid var(--border);border-radius:14px;background:var(--surface);font-size:16px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.tag{padding:5px 14px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--text);font-size:15px;cursor:pointer}
+.tag.on{background:var(--accent-bg);color:var(--on-accent);border-color:var(--accent-bg);font-weight:700}
+.post{display:block;padding:18px 2px;border-bottom:1px solid var(--border)}
+.post .meta{font-size:14px;color:var(--muted)}
+.post .meta b{color:var(--accent)}
+.post h2{font-size:21px;line-height:1.4;margin:5px 0}
+.post p{margin:0;color:var(--muted);font-size:16px}
+.foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15px}
+.foot .x{font-weight:700;color:var(--accent)}
+.back{font-size:15px;color:var(--muted)}
+h1.title{font-size:29px;line-height:1.35;margin:12px 0 0}
+.metrics{display:flex;gap:10px;margin-top:18px;align-items:stretch}
+.metric{flex:1;padding:14px 8px;border-radius:14px;background:var(--surface);border:1px solid var(--border);text-align:center;min-width:0}
+.metric .v{font-size:21px;font-weight:800;white-space:nowrap}
+.metric .l{font-size:13px;color:var(--muted);margin-top:2px}
+.metric.before .v{color:var(--red)}.metric.after .v{color:var(--green)}
+.arrow{align-self:center;color:var(--muted);font-size:20px}
+article h2{font-size:20px;margin:28px 0 8px}
+article p{margin:10px 0}
+.codebox{margin:14px 0;border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.codebar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 14px;background:var(--muted-bg);font-size:14px}
+.copy{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:8px;padding:5px 14px;font-size:14px;cursor:pointer;flex:none}
+.copy.ok{color:var(--green);border-color:var(--green);font-weight:700}
+.codebox pre{margin:0;padding:16px;font-size:15px;line-height:1.65;white-space:pre-wrap;word-break:break-word;background:var(--surface);font-family:ui-monospace,Menlo,Consolas,monospace}
+.cta{margin-top:34px;padding:20px;border-radius:14px;background:var(--surface);border:1px solid var(--border);text-align:center}
+.cta a{display:inline-block;margin-top:10px;padding:9px 22px;border-radius:999px;background:var(--accent-bg);color:var(--on-accent);font-weight:700}
+img{max-width:100%;height:auto}
+.lead{margin-top:12px;font-size:18px;color:var(--muted)}
+.related{margin-top:34px;padding-top:16px;border-top:1px solid var(--border)}
+.related h2{font-size:17px;margin:0 0 6px}
+.related a{display:block;padding:7px 0;font-size:16px}
+.related a:hover{color:var(--accent)}
+</style></head>
+<body><div class="wrap">
+<a class="back" href="../index.html">← 全部文章</a>
+<div class="back" style="margin-top:6px">服务器节点 · <time datetime="2026-12-28">2026-12-28</time> · Anthony</div>
+<h1 class="title">监控面板差点把三台服务器一锅端</h1>
+<p class="lead">网页 SSH 没关、明文传输。审计+修复全过程，关掉后只看不控。</p>
+<div class="metrics">
+<div class="metric before"><div class="v">3 台</div><div class="l">可被一键控制</div></div>
+<div class="arrow">→</div>
+<div class="metric after"><div class="v">0 台</div><div class="l">修复后可控</div></div>
+<div class="metric"><div class="v">只看不控</div><div class="l">面板权限</div></div>
+</div>
+<article><h2>踩了什么坑</h2>
+<p>我用一个监控面板看三台服务器状态，图方便。审计时发现：面板带网页 SSH 功能没关，探针以最高权限运行，面板还是明文传输。也就是说，谁拿到面板，谁就能一键控制三台机器。方便和裸奔只差一个密码。</p>
+<h2>怎么解决的</h2>
+<p>三步修复：关掉所有探针的网页 SSH，面板只能看不能下命令；面板套 HTTPS 反向代理，不再明文；面板端口收口，只允许自家机器上报，外网直连挡住。修复全程不动 SSH 登录和现有服务，每步验完再下一步，绝不能把自己锁在外面。</p>
+<h2>直接复制给你的 AI</h2>
+<div class="codebox"><div class="codebar"><span>指令 · 服务器安全审计清单</span><button class="copy" type="button">复制</button></div><pre>帮我审计服务器，只查不改，逐项报证据：
+1. SSH 是否只认公钥、密码登录关没关
+2. 每个对外端口是什么服务、有没有明文传输
+3. 监控/管理面板有没有远程执行功能、开没开
+4. 有没有陌生登录、新增用户、异常进程
+5. 改动方案分步写，每步怎么验证、怎么回滚
+确认方案前不要动任何配置，更不要把我锁在外面。</pre></div>
+<h2>注意事项</h2>
+<p>监控工具默认权限往往给得很足，装完第一件事是关掉用不上的控制功能。安全改动分步走、每步验证，宁慢勿锁。面板密码用强随机生成，不经过聊天明文传递。</p></article>
+<div class="related"><h2>相关实操</h2>
+<a href="memory-dashboard.html">AI 记忆涨到 19.8KB，我给它装了个汽车仪表盘</a>
+<a href="bing-brave-index.html">Google 不收录？Bing 和 Brave 先把我 1700 页收了</a>
+<a href="fxtwitter-read-posts.html">不用打开 X 网页，AI 也能读帖</a></div>
+<div class="cta"><div>每天一条实操，X 上先发</div>
+<a href="https://x.com/Threebod_Y">关注 @Threebod_Y</a></div></div><script>
+document.querySelectorAll('.chick').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('hop')));
+document.querySelectorAll('.tag').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tag').forEach(x=>x.classList.remove('on'));t.classList.add('on');
+  const f=t.dataset.tag;
+  document.querySelectorAll('.post').forEach(p=>p.style.display=(f==='全部'||p.dataset.tag===f)?'':'none');
+}));
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
+  const pre=b.closest('.codebox').querySelector('pre');
+  try{await navigator.clipboard.writeText(pre.innerText);b.textContent='已复制 ✓';b.classList.add('ok');}
+  catch(e){const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='已选中，长按复制';}
+  setTimeout(()=>{b.textContent='复制';b.classList.remove('ok');},1800);
+}));
+</script></body></html>
