@@ -4,6 +4,7 @@
 
 ## 文章
 
+- [第3028次抢到甲骨文ARM：免费额度算账与防扣费收尾](https://threebod.is-a.dev/posts/oracle-arm-free.html)（2027-01-02，服务器节点，1核6G → 4核24G）：抢机脚本试到第3028次，终于抢到ARM 1核6G，PAYG升级一通过就自动建成。抢到只是开始，防扣费收尾才是重点。
 - [在国内激活英国 giffgaff 卡：白卡¥35，真正的坎是充值](https://threebod.is-a.dev/posts/giffgaff-uk-sim.html)（2027-01-01，工具实操，¥35 → ¥165）：白卡¥35到手，以为官网充£10就能激活，结果中国信用卡被拒、海外充值渠道连着风控。最后¥130买£10充值券码才激活成功。
 - [正门锁好，侧门开着：源站直连绕过 Cloudflare 的一次实测与封堵](https://threebod.is-a.dev/posts/cf-origin-side-door.html)（2027-01-01，服务器节点，直连200 → 直连进不去）：刷到日语帖提醒 workers.dev 默认地址能绕过 WAF，先查自家没这个后门，但顺手一测，源站 IP 直连返回 200 完整首页。文档写的双向证书验证，实际没生效。
 - [AI 记忆涨到 19.8KB，我给它装了个汽车仪表盘](https://threebod.is-a.dev/posts/memory-dashboard.html)（2026-12-31，记忆管理，19.8KB → 7.5KB）：备忘录停更 4 天，记忆就失控。指针进红区、故障灯排队，当晚瘦身到 7.5KB。
